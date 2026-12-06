@@ -1,0 +1,52 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile Card Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h2>👤 Profile Generator</h2>
+        <p>Create your personal profile card</p>
+    </header>
+
+    <main class="container">
+        <section class="form-card">
+            <h1>Create Your Profile</h1>
+            <p class="subtitle">Enter your details below.</p>
+
+            <form id="profileForm">
+                <label for="name">Full Name</label>
+                <input id="name" type="text" maxlength="60"
+                    placeholder="Enter your name" required>
+
+                <label for="bio">About You</label>
+                <textarea id="bio" maxlength="500"
+                    placeholder="Write a short bio..." required></textarea>
+
+                <label for="imageUrl">Profile Image URL</label>
+                <input id="imageUrl" type="url"
+                    placeholder="https://example.com/photo.jpg" required>
+
+                <button type="submit" id="submitBtn">Generate Profile</button>
+                <p id="message" role="status"></p>
+            </form>
+        </section>
+
+        <section class="result-section">
+            <h2>Your Generated Profile</h2>
+            <div id="profileResult" class="profile-card">
+                <div class="placeholder">
+                    Your profile card will appear here.
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>Built with Python Flask · HTML · CSS · JavaScript</footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
